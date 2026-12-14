@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  rfc-rag:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/chroma_db:/app/data/chroma_db
+      - ./data/rfcs:/app/data/rfcs
+    env_file:
+      - .env
+    environment:
+      - PROVIDER_EMBEDDINGS=local
+      - PROVIDER_LLM=${PROVIDER_LLM:-local}
+      - PROVIDER_VECTORDB=chroma
+    restart: unless-stopped
+    mem_limit: 900m
+    cpus: 1.0
